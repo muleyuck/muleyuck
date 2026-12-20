@@ -1,1 +1,4 @@
-<img src="./terminal.svg" width="100%" alt="muleyuck — Web application engineer. I also build CLI tools for the terminal and AI agents. Lately: tools around AI coding agents — status, local search, and MCP.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-dark.svg">
+  <img src="./profile-light.svg" width="100%" alt="muleyuck — I build web applications for work, and developer tools for the terminal on the side. TypeScript, Go, Rust and Lua.">
+</picture>
