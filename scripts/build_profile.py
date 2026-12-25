@@ -111,8 +111,10 @@ def width(data, text, size):
 def build(c, fonts):
     name, em, body, mono = fonts["name"], fonts["em"], fonts["body"], fonts["mono"]
     xs, _ = advances(name, NAME, NAME_SIZE, NAME_TRACK * NAME_SIZE)
+    # After an in-page (Turbo) navigation on GitHub, Chrome can freeze the SVG on its first
+    # frame. Keep the letters visible there, and hide them only from 1ms until they fade in.
     letters = "".join(
-        f'<text class="ch" style="animation-delay:{0.2 + i * 0.09:.2f}s" x="{X0 - 4 + x:.2f}" y="{NAME_Y}">{ch}</text>'
+        f'<text class="ch" style="animation:hide {0.2 + i * 0.09:.2f}s .001s,soft 1.6s cubic-bezier(.22,1,.36,1) {0.2 + i * 0.09:.2f}s" x="{X0 - 4 + x:.2f}" y="{NAME_Y}">{ch}</text>'
         for i, (ch, x) in enumerate(zip(NAME, xs))
     )
     texts, unders, body_chars, em_chars = [], [], "", ""
@@ -138,8 +140,8 @@ def build(c, fonts):
         texts.append(f'<text x="{X0}" y="{y}">{"".join(spans)}</text>')
     css = f"""{face('S', name, NAME)}{face('SE', em, em_chars)}{face('G', body, body_chars)}{face("M", mono, STACK + ' ·')}
 .lab{{font:12px 'M';fill:{c['faint']};letter-spacing:.18em}}.stack{{font:12px 'M';fill:{c['faint']}}}
-.ch{{font:100px 'S';fill:{c['ink']};animation:soft 1.6s cubic-bezier(.22,1,.36,1) both}}
-@keyframes soft{{from{{opacity:0;filter:blur(2.5px);transform:translateY(10px)}}}}
+.ch{{font:100px 'S';fill:{c['ink']}}}
+@keyframes hide{{from,to{{opacity:0}}}}@keyframes soft{{from{{opacity:0;filter:blur(2.5px);transform:translateY(10px)}}}}
 .body{{font:{BODY_SIZE}px 'G';fill:{c['sub']}}}.em{{font:{EM_SIZE}px 'SE';fill:{c['ink']}}}.fld{{font:13px 'M';fill:{c['sub']}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{HEIGHT}" viewBox="0 0 840 {HEIGHT}" role="img" aria-labelledby="title"><title id="title">{TITLE}</title>
